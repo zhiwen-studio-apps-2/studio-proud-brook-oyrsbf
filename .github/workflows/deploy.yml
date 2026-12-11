@@ -1,0 +1,22 @@
+# Managed by HERE Studio, which replaces this file when it saves the app.
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+      - "studio/sessions/**"
+
+# The most the central workflow's jobs may ask for. Each job narrows it.
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  deploy:
+    # A major tag, not a commit SHA: moving the tag is how pipeline fixes reach every app.
+    uses: zhiwen-studio-apps-2/hosting-workflows/.github/workflows/deploy.yml@v1

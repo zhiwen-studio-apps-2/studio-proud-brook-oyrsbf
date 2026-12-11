@@ -1,0 +1,11 @@
+{
+    "runtime": "static",
+    "datastore": "none",
+    "setup": "corepack enable",
+    "install": "pnpm install --no-frozen-lockfile --ignore-scripts",
+    "dev": "pnpm dev",
+    "build": "pnpm build",
+    "output": "dist",
+    "lockfile": "pnpm-lock.yaml",
+    "authoring": "AGENTS.md"
+}
