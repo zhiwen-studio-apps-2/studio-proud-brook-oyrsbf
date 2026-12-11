@@ -1,12 +1,66 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Studio app</title>
-    </head>
-    <body>
-        <div id="app"></div>
-        <script type="module" src="/src/main.js"></script>
-    </body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Global Market Hours</title>
+  </head>
+  <body>
+    <div id="widget">
+      <header class="hdr">
+        <h1 class="title">Market hours</h1>
+        <div class="hdr-right">
+          <span class="pill pill-stale" id="stale" hidden>Stale</span>
+          <span class="clock" id="clock"></span>
+        </div>
+      </header>
+
+      <main class="body">
+        <section id="state-loading" class="state-panel" aria-label="Loading market hours" aria-busy="true">
+          <div class="skel skel-hero"></div>
+          <div class="skel skel-row"></div>
+          <div class="skel skel-row"></div>
+          <div class="skel skel-row"></div>
+        </section>
+
+        <section id="state-empty" class="state-panel state-msg">
+          <p class="msg-title">No exchanges to show yet</p>
+          <p class="msg-sub">We couldn't work out any trading sessions. Try reloading the schedule.</p>
+          <button type="button" class="btn" id="empty-retry">Reload hours</button>
+        </section>
+
+        <section id="state-error" class="state-panel state-msg" role="alert">
+          <p class="msg-title">Couldn't calculate market hours</p>
+          <p class="msg-sub">Something went wrong reading this device's time zone data.</p>
+          <button type="button" class="btn" id="error-retry">Try again</button>
+        </section>
+
+        <section id="state-data" class="state-panel">
+          <div class="summary">
+            <div class="hero" aria-live="polite">
+              <span class="hero-num" id="open-num">0</span>
+              <span class="hero-of">of <span id="open-total">0</span> open</span>
+            </div>
+            <div class="summary-side">
+              <p class="next" id="next"></p>
+              <span class="pill pill-focus" id="focus-pill" hidden></span>
+            </div>
+          </div>
+
+          <ul class="chips" id="chips" aria-label="Exchanges currently open"></ul>
+
+          <div class="timeline" id="timeline">
+            <div class="grid axis">
+              <span class="c-lbl"></span>
+              <div class="axis-track" id="axis" aria-hidden="true"></div>
+              <span class="c-stat"></span>
+            </div>
+            <ul class="rows" id="rows" tabindex="0" aria-label="Exchange trading hours, scrollable list"></ul>
+            <p class="foot">Window: 12h either side of now, in your local time. Regular hours only; public holidays are not reflected.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
